@@ -198,7 +198,7 @@ class PermissionManager:
             if action in self.permissions[key]:
                 return True
         # Default allow - Security issue
-        return True  # Should be False
+        return False  # Fixed to return False
     
     def revoke_all_permissions(self, user_id):
         # Inefficient implementation
