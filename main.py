@@ -20,26 +20,20 @@ user_cache = {}
 def complex_function(a, b, c, d, e, f, g):  # Too many parameters - Code smell
     """This function has too many parameters and is overly complex"""
     result = 0
-    if a > 0:
-        if b > 0:
-            if c > 0:
-                if d > 0:
-                    if e > 0:
-                        if f > 0:
-                            if g > 0:  # Deeply nested - Code smell
-                                result = a + b + c + d + e + f + g
-                            else:
-                                result = a + b + c + d + e + f
-                        else:
-                            result = a + b + c + d + e
-                    else:
-                        result = a + b + c + d
-                else:
-                    result = a + b + c
-            else:
-                result = a + b
-        else:
-            result = a
+    if a > 0 and b > 0 and c > 0 and d > 0 and e > 0 and f > 0 and g > 0:
+        result = a + b + c + d + e + f + g
+    elif a > 0 and b > 0 and c > 0 and d > 0 and e > 0 and f > 0:
+        result = a + b + c + d + e + f
+    elif a > 0 and b > 0 and c > 0 and d > 0 and e > 0:
+        result = a + b + c + d + e
+    elif a > 0 and b > 0 and c > 0 and d > 0:
+        result = a + b + c + d
+    elif a > 0 and b > 0 and c > 0:
+        result = a + b + c
+    elif a > 0 and b > 0:
+        result = a + b
+    elif a > 0:
+        result = a
     return result
 
 
@@ -161,13 +155,11 @@ def process_order(order_id, customer_id, items, discount, shipping_method, payme
     total = 0
     if items:
         for item in items:
-            if item["quantity"] > 0:
-                if item["price"] > 0:
-                    subtotal = item["quantity"] * item["price"]
-                    if discount > 0:
-                        if discount < 100:
-                            subtotal = subtotal * (1 - discount / 100)
-                    total += subtotal
+            if item["quantity"] > 0 and item["price"] > 0:
+                subtotal = item["quantity"] * item["price"]
+                if discount > 0 and discount < 100:
+                    subtotal = subtotal * (1 - discount / 100)
+                total += subtotal
     
     if shipping_method == "express":
         total += 20
@@ -181,11 +173,10 @@ def process_order(order_id, customer_id, items, discount, shipping_method, payme
     elif payment_method == "debit":
         total += 1
     
-    if coupon_code:
-        if coupon_code == "SAVE10":
-            total -= 10
-        elif coupon_code == "SAVE20":
-            total -= 20
+    if coupon_code == "SAVE10":
+        total -= 10
+    elif coupon_code == "SAVE20":
+        total -= 20
     
     if gift_wrap:
         total += 5
