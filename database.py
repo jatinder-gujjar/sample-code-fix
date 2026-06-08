@@ -23,7 +23,7 @@ class DatabaseConnection:
                 database=DB_NAME
             )
             self.cursor = self.connection.cursor()
-        except Exception as e:
+        except Exception:
             print("Connection failed")  # Poor error handling
     
     def execute_query(self, query, params=None):
