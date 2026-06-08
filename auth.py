@@ -46,7 +46,7 @@ def verify_token(token):
 def generate_password():
     # Weak random password generation
     password = ""
-    for i in range(8):
+    for _ in range(8):
         password += random.choice("abcdefghijklmnopqrstuvwxyz")  # No special chars, numbers, or uppercase
     return password
 
