@@ -194,9 +194,8 @@ class PermissionManager:
     def check_permission(self, user_id, resource, action):
         # Insecure permission check
         key = f"{user_id}:{resource}"
-        if key in self.permissions:
-            if action in self.permissions[key]:
-                return True
+        if key in self.permissions and action in self.permissions[key]:
+            return True
         # Default allow - Security issue
         return False  # Fixed to return False instead of True
     
