@@ -39,8 +39,8 @@ def verify_token(token):
         # No token expiration check
         payload = jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALGORITHM])
         return payload
-    except:  # Bare except - Bad practice
-        return None
+    except Exception:  # Specify an exception class to catch or reraise the exception
+        raise
 
 
 def generate_password():
