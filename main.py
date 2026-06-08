@@ -122,10 +122,8 @@ def process_order(order_id, customer_id, items, discount, shipping_method, payme
     def calculate_item_total(items, discount):
         total = 0
         for item in items:
-            if item["quantity"] > 0 and item["price"] > 0:
-                subtotal = item["quantity"] * item["price"]
-                if 0 < discount < 100:
-                    subtotal *= (1 - discount / 100)
+            if item["quantity"] > 0 and item["price"] > 0 and 0 < discount < 100:
+                subtotal = item["quantity"] * item["price"] * (1 - discount / 100)
                 total += subtotal
         return total
 
