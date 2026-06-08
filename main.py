@@ -73,7 +73,9 @@ def get_data():
         # Broad exception catching - Code smell
         data = open("data.txt").read()
         return {"data": data}
-    except:  # Bare except - Bad practice
+    except SystemExit:
+        raise
+    except Exception:
         pass  # Empty except - Bad practice
     
 
