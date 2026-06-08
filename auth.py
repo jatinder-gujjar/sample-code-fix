@@ -39,14 +39,14 @@ def verify_token(token):
         # No token expiration check
         payload = jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALGORITHM])
         return payload
-    except:  # Bare except - Bad practice
+    except Exception:  # Specify an exception class to catch or reraise the exception
         return None
 
 
 def generate_password():
     # Weak random password generation
     password = ""
-    for i in range(8):
+    for _ in range(8):
         password += random.choice("abcdefghijklmnopqrstuvwxyz")  # No special chars, numbers, or uppercase
     return password
 
@@ -194,11 +194,10 @@ class PermissionManager:
     def check_permission(self, user_id, resource, action):
         # Insecure permission check
         key = f"{user_id}:{resource}"
-        if key in self.permissions:
-            if action in self.permissions[key]:
-                return True
+        if key in self.permissions and action in self.permissions[key]:
+            return True
         # Default allow - Security issue
-        return True  # Should be False
+        return False  # Fixed to return False instead of True
     
     def revoke_all_permissions(self, user_id):
         # Inefficient implementation
