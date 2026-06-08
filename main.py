@@ -5,7 +5,6 @@ import sys
 import json
 import time
 from typing import Optional
-# import random  # Unused import - Code smell
 
 app = FastAPI()
 
@@ -110,12 +109,6 @@ def calculate(number: int):
         return {"result": duplicated_code_1(number)}
     else:
         return {"result": duplicated_code_2(number)}
-
-
-# Dead code - Code smell
-# def old_function():
-#     print("This is old code")
-#     return True
 
 
 @app.get("/divide/{a}/{b}")
