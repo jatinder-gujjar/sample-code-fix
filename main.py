@@ -117,7 +117,7 @@ def factorial(n: int):
     return {"result": recursive_function(n)}
 
 
-def process_order(order_id, customer_id, items, discount, shipping_method, payment_method, coupon_code, gift_wrap):
+def process_order(items, discount, shipping_method, payment_method, coupon_code, gift_wrap):
     def calculate_item_total(item, discount):
         subtotal = item["quantity"] * item["price"]
         if discount > 0 and discount < 100:
