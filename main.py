@@ -149,10 +149,11 @@ def process_order(order_id, customer_id, items, discount, shipping_method, payme
     total += calculate_shipping_cost(shipping_method)
     total += calculate_payment_fee(payment_method)
     
-    if coupon_code:
+    if coupon_code and gift_wrap:
+        total = apply_coupon(total, coupon_code) + 5
+    elif coupon_code:
         total = apply_coupon(total, coupon_code)
-    
-    if gift_wrap:
+    elif gift_wrap:
         total += 5
     
     return total
