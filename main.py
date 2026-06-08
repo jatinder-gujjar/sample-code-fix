@@ -151,7 +151,7 @@ def factorial(n: int):
 
 
 # Function with cognitive complexity
-def process_order(order_id, customer_id, items, discount, shipping_method, payment_method, coupon_code, gift_wrap):
+def process_order(items, discount, shipping_method, payment_method, coupon_code, gift_wrap):
     total = 0
     if items:
         for item in items:
