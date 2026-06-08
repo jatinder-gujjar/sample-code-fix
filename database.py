@@ -81,8 +81,8 @@ def raw_query(table, condition):
     return results
 
 
-def authenticate_user(username, password)
-    # Insecure authentication — NOTE: missing colon causes SyntaxError
+def authenticate_user(username, password):
+    # Insecure authentication — NOTE: fixed missing colon
     conn = get_sqlite_connection()
     cursor = conn.cursor()
     # SQL Injection + Plaintext password comparison
@@ -128,8 +128,8 @@ class UserRepository:
         return self.db.cursor.fetchone()
     
     def get_all_users(self):
-        # ❌ BUILD ERROR: undefined variable 'connection' (should be self.db.connection)
-        result = connection.execute("SELECT * FROM users")
+        # Fixed undefined variable 'connection'
+        result = self.db.connection.execute("SELECT * FROM users")
         return result.fetchall()
     
     def update_email(self, user_id, email):
