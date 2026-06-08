@@ -73,8 +73,8 @@ def get_data():
         # Broad exception catching - Code smell
         data = open("data.txt").read()
         return {"data": data}
-    except:  # Bare except - Bad practice
-        pass  # Empty except - Bad practice
+    except Exception as e:  # Specify an exception class to catch or reraise the exception
+        raise e
     
 
 @app.delete("/users/{user_id}")
